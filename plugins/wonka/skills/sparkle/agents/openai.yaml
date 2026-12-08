@@ -1,0 +1,5 @@
+interface:
+  display_name: Sparkle
+  short_description: 아이디어 발굴, 검토, 구체화
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Blueprint"
+  short_description: "Factory · 사용자 흐름과 코드 구조를 설계합니다"

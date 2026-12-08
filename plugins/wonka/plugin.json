@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wonka",
+  "version": "0.1.0",
+  "description": "Sparkle로 아이디어를 다듬고, Factory의 Blueprint로 사용자 흐름과 코드 구조를 설계합니다.",
+  "author": {
+    "name": "RyuWoong"
+  },
+  "repository": "https://github.com/RyuWoong/choco-maker",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Wonka",
+        "shortDescription": "아이디어 발굴과 코드 설계",
+        "longDescription": "Sparkle로 아이디어를 다듬고, Factory의 Blueprint로 사용자 흐름과 코드 구조를 설계합니다.",
+        "developerName": "RyuWoong",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "해결하고 싶은 문제에서 아이디어를 찾고, 하나를 골라 기획 초안까지 만들어줘.",
+          "이 기능을 기존 코드의 어디에 둘지 살펴보고, 파일별 책임과 구현 순서를 제안해줘."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "choco-maker",
+  "interface": {
+    "displayName": "Choco Maker"
+  },
+  "plugins": [
+    {
+      "name": "wonka",
+      "source": {
+        "source": "local",
+        "path": "./plugins/wonka"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
