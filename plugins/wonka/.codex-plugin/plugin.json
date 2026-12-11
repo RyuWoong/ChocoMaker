@@ -5,7 +5,7 @@
   "author": {
     "name": "RyuWoong"
   },
-  "repository": "https://github.com/RyuWoong/choco-maker",
+  "repository": "https://github.com/RyuWoong/ChocoMaker",
   "skills": "./skills/",
   "interface": {
     "displayName": "Wonka",
