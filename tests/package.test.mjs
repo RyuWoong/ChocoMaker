@@ -50,3 +50,12 @@ test('Wonka skills have matching names, descriptions, and existing reference fil
     }
   }
 });
+
+test('Prism provides a display name and a nonempty picker description', () => {
+  const metadata = read(resolve(pluginDir, 'skills/prism/agents/openai.yaml'));
+  const fields = /^interface:[ \t]*\r?\n((?: +[^\n]*\n?)+)/m.exec(metadata)?.[1];
+  assert.ok(fields, 'Missing Prism interface metadata');
+  assert.match(fields, /^  display_name: "Prism"[ \t]*\r?$/m);
+  const description = /^  short_description: "([^"\r\n]*)"[ \t]*\r?$/m.exec(fields)?.[1];
+  assert.ok(description?.trim(), 'Missing or blank Prism short_description');
+});
