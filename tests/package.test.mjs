@@ -35,7 +35,7 @@ test('Wonka skills have matching names, descriptions, and existing reference fil
   const names = readdirSync(skillsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map(({ name }) => name);
-  for (const required of ['blueprint', 'sparkle']) {
+  for (const required of ['blueprint', 'prism', 'sparkle']) {
     assert.ok(names.includes(required), `Missing skill: ${required}`);
   }
   for (const name of names) {
