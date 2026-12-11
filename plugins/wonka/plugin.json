@@ -6,7 +6,7 @@
   "author": {
     "name": "RyuWoong"
   },
-  "repository": "https://github.com/RyuWoong/choco-maker",
+  "repository": "https://github.com/RyuWoong/ChocoMaker",
   "extensions": {
     "com.openai": {
       "interface": {
