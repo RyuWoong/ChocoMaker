@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wonka",
   "version": "0.1.0",
-  "description": "Sparkle로 아이디어를 다듬고, Prism으로 기존 동작을 분석하고, Blueprint로 사용자 흐름과 코드 구조를 설계합니다.",
+  "description": "Sparkle로 아이디어를 다듬고, Prism으로 기존 동작을 분석하고, Blueprint로 사용자 흐름과 코드 구조를 설계합니다. Drawing으로 첫 시안을 그리고, Design to Code로 승인된 시안을 기존 디자인 시스템에 맞춰 구현합니다.",
   "author": {
     "name": "RyuWoong"
   },
@@ -11,8 +11,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Wonka",
-        "shortDescription": "아이디어 발굴과 코드 분석·설계",
-        "longDescription": "Sparkle로 아이디어를 다듬고, Prism으로 기존 동작을 분석하고, Blueprint로 사용자 흐름과 코드 구조를 설계합니다.",
+        "shortDescription": "아이디어 발굴, 코드 분석·설계와 웹 UI",
+        "longDescription": "Sparkle로 아이디어를 다듬고, Prism으로 기존 동작을 분석하고, Blueprint로 사용자 흐름과 코드 구조를 설계합니다. Drawing으로 첫 시안을 그리고, Design to Code로 승인된 시안을 기존 디자인 시스템에 맞춰 구현합니다.",
         "developerName": "RyuWoong",
         "category": "Productivity",
         "defaultPrompt": [

@@ -35,7 +35,7 @@ test('Wonka skills have matching names, descriptions, and existing reference fil
   const names = readdirSync(skillsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map(({ name }) => name);
-  for (const required of ['blueprint', 'prism', 'sparkle']) {
+  for (const required of ['blueprint', 'dtc', 'drawing', 'prism', 'sparkle']) {
     assert.ok(names.includes(required), `Missing skill: ${required}`);
   }
   for (const name of names) {
@@ -51,11 +51,13 @@ test('Wonka skills have matching names, descriptions, and existing reference fil
   }
 });
 
-test('Prism provides a display name and a nonempty picker description', () => {
-  const metadata = read(resolve(pluginDir, 'skills/prism/agents/openai.yaml'));
-  const fields = /^interface:[ \t]*\r?\n((?: +[^\n]*\n?)+)/m.exec(metadata)?.[1];
-  assert.ok(fields, 'Missing Prism interface metadata');
-  assert.match(fields, /^  display_name: "Prism"[ \t]*\r?$/m);
-  const description = /^  short_description: "([^"\r\n]*)"[ \t]*\r?$/m.exec(fields)?.[1];
-  assert.ok(description?.trim(), 'Missing or blank Prism short_description');
-});
+for (const [skillName, displayName] of Object.entries({ prism: 'Prism', drawing: 'Drawing', dtc: 'Design to Code' })) {
+  test(`${displayName} provides a display name and a nonempty picker description`, () => {
+    const metadata = read(resolve(pluginDir, 'skills', skillName, 'agents/openai.yaml'));
+    const fields = /^interface:[ \t]*\r?\n((?: +[^\n]*\n?)+)/m.exec(metadata)?.[1];
+    assert.ok(fields, `Missing ${displayName} interface metadata`);
+    assert.equal(/^  display_name: "([^"]+)"[ \t]*\r?$/m.exec(fields)?.[1], displayName);
+    const description = /^  short_description: "([^"\r\n]*)"[ \t]*\r?$/m.exec(fields)?.[1];
+    assert.ok(description?.trim(), `Missing or blank ${displayName} short_description`);
+  });
+}

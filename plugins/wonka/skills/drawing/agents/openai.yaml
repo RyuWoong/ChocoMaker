@@ -1,0 +1,3 @@
+interface:
+  display_name: "Drawing"
+  short_description: "Factory · 디자인 시스템을 활용해 웹 화면의 첫 시안을 그립니다"
