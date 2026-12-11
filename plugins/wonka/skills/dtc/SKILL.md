@@ -1,5 +1,5 @@
 ---
-name: design-to-code
+name: dtc
 description: 확정된 시안이나 Figma 화면을 기존 제품의 웹 UI로 구현합니다. 디자인 시스템의 컴포넌트와 토큰을 연결하고 실제 화면과 조작을 검증할 때 사용합니다.
 ---
 

@@ -35,7 +35,7 @@ test('Wonka skills have matching names, descriptions, and existing reference fil
   const names = readdirSync(skillsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map(({ name }) => name);
-  for (const required of ['blueprint', 'design-to-code', 'drawing', 'prism', 'sparkle']) {
+  for (const required of ['blueprint', 'dtc', 'drawing', 'prism', 'sparkle']) {
     assert.ok(names.includes(required), `Missing skill: ${required}`);
   }
   for (const name of names) {
@@ -51,9 +51,9 @@ test('Wonka skills have matching names, descriptions, and existing reference fil
   }
 });
 
-for (const displayName of ['Prism', 'Drawing', 'Design to Code']) {
+for (const [skillName, displayName] of Object.entries({ prism: 'Prism', drawing: 'Drawing', dtc: 'Design to Code' })) {
   test(`${displayName} provides a display name and a nonempty picker description`, () => {
-    const metadata = read(resolve(pluginDir, 'skills', displayName.toLowerCase().replaceAll(' ', '-'), 'agents/openai.yaml'));
+    const metadata = read(resolve(pluginDir, 'skills', skillName, 'agents/openai.yaml'));
     const fields = /^interface:[ \t]*\r?\n((?: +[^\n]*\n?)+)/m.exec(metadata)?.[1];
     assert.ok(fields, `Missing ${displayName} interface metadata`);
     assert.equal(/^  display_name: "([^"]+)"[ \t]*\r?$/m.exec(fields)?.[1], displayName);
